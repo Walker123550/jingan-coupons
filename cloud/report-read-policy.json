@@ -1,0 +1,14 @@
+{
+  "Version": "1",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "oss:GetObject"
+      ],
+      "Resource": [
+        "acs:oss:*:*:YOUR_STATE_BUCKET/jingan-runs/YOUR_ACCOUNT_HASH/*.json.result.json"
+      ]
+    }
+  ]
+}

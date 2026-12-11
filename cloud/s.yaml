@@ -1,0 +1,32 @@
+edition: 3.0.0
+name: jingan-cloud
+access: default
+resources:
+  runner:
+    component: fc3
+    props:
+      region: cn-shanghai
+      functionName: jingan-coupons
+      description: Single-account coupon runner; read-only until explicitly enabled
+      runtime: python3.10
+      handler: cloud_handler.handler
+      code: ./dist/function.zip
+      cpu: 0.5
+      memorySize: 512
+      diskSize: 512
+      timeout: 420
+      internetAccess: true
+      asyncInvokeConfig:
+        maxAsyncEventAgeInSeconds: 60
+        maxAsyncRetryAttempts: 0
+      # Set protected session/location env vars and the execution role in console.
+      # No credentials are stored in this template.
+      triggers:
+        - triggerName: daily
+          triggerType: timer
+          qualifier: LATEST
+          triggerConfig:
+            # Current API release is 11:00 Beijing. Start 10:57 Beijing (02:57 UTC).
+            cronExpression: '0 57 2 * * *'
+            enable: false
+            payload: '{"mode":"preflight"}'

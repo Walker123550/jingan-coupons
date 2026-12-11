@@ -1,0 +1,8 @@
+private/
+dist/
+__pycache__/
+.pytest_cache/
+.s/
+.env
+.env.*
+*.zip

@@ -13,3 +13,11 @@ verify_sold_out.py
 *.cer
 *.p12
 *.wxapkg
+
+# Cloud builds and local capture material
+dist/
+.s/
+*.zip
+*.har
+*.mitm
+*.pfx

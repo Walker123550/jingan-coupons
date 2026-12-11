@@ -1,0 +1,14 @@
+{
+  "region": "cn-shanghai",
+  "functionName": "jingan-coupons",
+  "runtime": "python3.10",
+  "handler": "cloud_handler.handler",
+  "cpu": 0.5,
+  "memorySize": 512,
+  "timeout": 420,
+  "internetAccess": true,
+  "minimumInstances": 0,
+  "maxAsyncRetryAttempts": 0,
+  "timerEnabled": false,
+  "defaultTestEvent": {"mode": "preflight"}
+}
